@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>SmolRUA: Towards On-Device Robot Intelligence with Small yet Powerful Robot-Use Agents</title>
+    <meta
+      name="description"
+      content="SmolRUA brings vision, voice and control together in two efficient 2B robot-use agents designed for on-device intelligence."
+    />
+    <meta name="theme-color" content="#002822" />
+    <meta property="og:title" content="SmolRUA — Intelligence Within Reach." />
+    <meta
+      property="og:description"
+      content="Towards On-Device Robot Intelligence with Small yet Powerful Robot-Use Agents"
+    />
+    <meta property="og:image" content="media/orbit.webp" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="media/orbit.webp" as="image" />
+    <link rel="preload" href="fonts/DM+Sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="architecture.css" />
+    <link rel="stylesheet" href="orbit.css" />
+    <script defer src="scene.js"></script>
+    <script defer src="records.js"></script>
+    <script defer src="speech.js"></script>
+    <script defer src="exchanges.js"></script>
+    <script defer src="decisions.js"></script>
+    <script defer src="architecture.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a href="#demos" class="skip" data-zh="跳至演示">Skip to demos</a>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 4.6Q6 2.6 8 3.6L21 11Q22.7 12 21 13L8 20.4Q6 21.4 6 19.4Z"
+        />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.6" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="9.6" />
+        <path d="M2.5 12h19" />
+      </symbol>
+      <symbol id="chart" viewBox="0 0 24 24">
+        <path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8" stroke-width="2.2" />
+      </symbol>
+      <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 6 18M4 4v6h6" /></symbol>
+      <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6M9 20H3v-5" /></symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6" /></symbol>
+      <symbol id="flower" viewBox="0 0 24 24">
+        <g fill="currentColor" stroke="none">
+          <ellipse rx="4.3" ry="11" cx="12" cy="12" />
+          <ellipse rx="4.3" ry="11" cx="12" cy="12" transform="rotate(60 12 12)" />
+          <ellipse rx="4.3" ry="11" cx="12" cy="12" transform="rotate(-60 12 12)" />
+        </g>
+        <circle cx="12" cy="12" r="3" stroke="none" fill="var(--bg)" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="headwrap">
+        <a class="logo" href="#home"><img src="mark.svg" width="43" height="39" alt="" />SmolRUA</a>
+        <nav id="nav" aria-label="Main">
+          <a href="#overview" data-zh="模型">Models</a><a href="#demos" data-zh="操作">Action</a
+          ><a href="#voice" data-zh="交互">Omni</a><a href="#training" data-zh="学习">Learning</a
+          ><a href="#results" data-zh="表现">Results</a>
+        </nav>
+        <div class="utilities">
+          <a class="code-link" href="https://github.com/OpenPhysLab/SmolRUA" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <button id="lang" aria-label="切换至中文">
+            <svg><use href="#globe" /></svg><span>中文</span>
+          </button>
+          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+            <i></i><i></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="hero" aria-label="SmolRUA">
+        <div class="landscape" aria-hidden="true">
+          <div class="painting">
+            <img
+              fetchpriority="high"
+              src="media/orbit.webp"
+              width="1536"
+              height="1024"
+              alt=""
+            />
+            <svg class="orbit" viewBox="0 0 1536 1024">
+              <path
+                id="loop"
+                d="M1367 82 C1450 79 1507 115 1477 234 C1452 329 1350 469 1215 556 Q1005 690 867 651 C797 633 787 566 803 511 C855 330 1175 80 1367 82"
+              />
+              <circle r="5" class="bead" />
+              <circle r="3" class="bead second" />
+            </svg>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <h1 aria-label="SmolRUA">Smol<span>RUA</span></h1>
+          <p class="motto">Intelligence <em>Within Reach.</em></p>
+          <p class="subtitle" data-zh="小而强的机器人操作智能体，&#10;让智能走向端侧。">
+            Towards On-Device Robot Intelligence with Small yet Powerful Robot-Use Agents
+          </p>
+          <div class="actions">
+            <a
+              class="btn glass collection"
+              href="https://huggingface.co/collections/OpenPhysLab/smolrua"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="media/huggingface.svg" width="29" height="27" alt="Hugging Face" />
+              <span data-zh="HF 模型合集">HF Collection</span>
+            </a>
+            <span class="btn glass report">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M14 2.5H6A2 2 0 0 0 4 4.5v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11zM14 2.5v6h6M8 12h8m-8 4h6"
+                />
+              </svg>
+              <span
+                ><span data-zh="技术报告">Technical Report</span>
+                <small data-zh="即将发布">Coming Soon</small>
+              </span>
+            </span>
+          </div>
+        </div>
+        <a href="#overview" class="scroll"><i></i><span data-zh="向下探索">Scroll to explore</span></a>
+        <button id="animation" aria-label="Pause scene" aria-pressed="false">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </section>
+      <section id="overview" class="wrap block">
+        <div class="label">
+          <svg><use href="#flower" /></svg
+          ><span data-zh="SmolRUA · 模型架构">SmolRUA · Model architecture</span>
+        </div>
+        <div class="intro">
+          <h2>
+            <span data-zh="面向端侧的">Efficient on-device </span><br /><em data-zh="高效机器人智能体。"
+              >robot-use agents.</em
+            >
+          </h2>
+          <p
+            data-zh="两款模型，各有 2B 参数。SmolRUA-VL 将视觉和语言转化为精准动作。SmolRUA-Omni 还能听懂语音，边操作，边交流。"
+          >
+            At just 2B parameters, SmolRUA‑VL turns vision and language into precise movements.
+            Its 2B counterpart, SmolRUA‑Omni, can listen and respond while it works.
+          </p>
+        </div>
+        <div class="blueprint" id="architecture" data-model="vl">
+          <div class="model-controls">
+            <div class="variants" role="group" aria-label="Model">
+              <button data-family="vl" aria-pressed="true">SmolRUA-VL</button>
+              <button data-family="omni" aria-pressed="false">SmolRUA-Omni</button>
+            </div>
+            <div class="flow-actions">
+              <span class="flow-stage"></span>
+            </div>
+          </div>
+          <div class="pathway" aria-hidden="true">
+            <svg viewBox="0 0 378 82" class="procession" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <g id="tracks" stroke="#163d30" stroke-width="2.5" stroke-linejoin="round">
+                  <path d="M11 0 H54 L60 9 V17 H5 V6Z" fill="#fff4c7" />
+                  <path d="M30 1h9l-9 14h-9zM43 1h5l-9 14h-5z" fill="#fa7233" stroke="none" />
+                  <rect x="10" y="5" width="8" height="6" rx="1.5" fill="#355a4a" />
+                  <rect x="1" y="13" width="62" height="17" rx="8.5" fill="#194335" />
+                  <rect
+                    x="2"
+                    y="14"
+                    width="60"
+                    height="15"
+                    rx="7.5"
+                    fill="none"
+                    stroke="#aabab0"
+                    stroke-width="1.7"
+                    stroke-dasharray="3 4"
+                    class="crawler"
+                  />
+                  <path d="M11 21.5h44" stroke="#dde5bd" stroke-dasharray=".15 10.5" stroke-width="6" />
+                </g>
+                <g id="linkage">
+                  <path d="M2 0 16-18 1-30 -11-23" fill="none" stroke-width="8" stroke="#184332" />
+                  <path d="M2 0 16-18 1-30 -11-23" stroke-width="3.7" stroke="#ffe8ab" />
+                  <circle cx="16" cy="-18" r="3.6" fill="#f46a1e" stroke="#153d33" stroke-width="2" />
+                  <path d="M-13-26l-4 5 4 3m5-5-1 6" stroke="#153d33" stroke-width="3" />
+                </g>
+              </defs>
+              <g class="arms">
+                <use href="#linkage" x="50" y="49" />
+                <use href="#linkage" x="144" y="49" />
+                <path d="M15 20Q48 34 85 28T143 31" stroke="#568349" stroke-width="3" />
+                <path d="M84 28Q92 15 104 20Q99 29 84 28" fill="#88a856" />
+                <g
+                  transform="translate(16 20) rotate(21)"
+                  fill="#ffdf9e"
+                  stroke="#bc8f43"
+                  stroke-width="1.15"
+                >
+                  <ellipse rx="4.5" ry="16" />
+                  <ellipse rx="4.5" ry="16" transform="rotate(45)" />
+                  <ellipse rx="4.5" ry="16" transform="rotate(90)" />
+                  <ellipse rx="4.5" ry="16" transform="rotate(135)" />
+                  <circle r="6.5" fill="#ff9729" />
+                </g>
+              </g>
+              <g class="petals">
+                <path
+                  d="M223 32q18 1 29 12 5-14 27-17-4 27-31 26-17 0-25-21"
+                  fill="#fb6929"
+                  stroke="#cb4a1d"
+                  stroke-width="2"
+                />
+                <path d="M226 31Q248 28 251 44M256 47l17-16" stroke="#ffae38" stroke-width="3" />
+              </g>
+              <path d="M350 51V24m-13 22v-8" stroke="#163d30" stroke-width="2.8" />
+              <circle cx="350" cy="24" r="3.5" fill="#fc7532" />
+              <rect
+                x="322"
+                y="30"
+                rx="3"
+                width="26"
+                height="11"
+                fill="#fdf0c6"
+                stroke="#1c4435"
+                stroke-width="2.5"
+              />
+              <use href="#tracks" x="20" y="50" />
+              <use href="#tracks" x="114" y="50" />
+              <use href="#tracks" x="217" y="50" />
+              <use href="#tracks" x="305" y="50" />
+            </svg>
+          </div>
+          <div class="flow-sheet">
+            <div class="schematic">
+              <svg id="routes" aria-hidden="true"></svg>
+              <div class="sensors">
+                <div class="channel optics">
+                  <div class="source">
+                    <div class="camera-set">
+                      <div class="vl-only">
+                        <img
+                          src="media/agentview-5.webp"
+                          width="406"
+                          height="406"
+                          loading="lazy"
+                          alt=""
+                        /><img src="media/wrist-5.webp" width="406" height="406" loading="lazy" alt="" />
+                      </div>
+                      <img
+                        class="omni-only"
+                        loading="lazy"
+                        src="media/query-motion.webp"
+                        width="640"
+                        height="320"
+                        alt=""
+                      />
+                    </div>
+                    <div class="camera-names">
+                      <span data-zh="环境视角">Scene</span><span data-zh="腕部视角">Wrist</span>
+                    </div>
+                  </div>
+                  <div class="encoder">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M3 16Q16-3 29 16Q16 35 3 16Z" />
+                      <circle cx="16" cy="16" r="5" />
+                      <path d="M16 13a3 3 0 0 0-3 3" />
+                    </svg>
+                    <b data-zh="视觉编码器">Vision encoder</b
+                    ><small data-zh="14 层 + 投影">14 layers + projection</small>
+                  </div>
+                </div>
+                <div class="channel words">
+                  <div class="source">
+                    <b class="micro" data-zh="任务指令">Instruction</b>
+                    <q class="vl-only" data-zh="把汤罐和番茄酱放进篮子。"
+                      >Put the soup and tomato sauce in the basket.</q
+                    >
+                    <q class="omni-only" data-zh="把黑碗放到盘子上。">Put the black bowl on the plate.</q>
+                    <div class="state">
+                      <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 20h18M7 19l4-9-4-5 2-2 7 6-5 10M9 4h10l2 3m-2-3 2-2" />
+                        <circle cx="13" cy="10" r="1.8" /></svg
+                      ><span data-zh="机械臂状态与历史">Arm state &amp; history</span
+                      ><small class="vl-only"></small>
+                    </div>
+                  </div>
+                  <div class="encoder">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <rect x="3" y="5" width="26" height="22" rx="5" />
+                      <path d="M9 12h14M9 17h10M9 22h5" />
+                    </svg>
+                    <b data-zh="文本嵌入">Text embedding</b
+                    ><small data-zh="分词与嵌入">Tokens → vectors</small>
+                  </div>
+                </div>
+                <div class="channel sound-input omni-only">
+                  <div class="source">
+                    <div class="speech-plot" aria-hidden="true"></div>
+                    <q data-zh="嘿，刚才的动作还在继续吗？">Hey, is that move still underway?</q>
+                  </div>
+                  <div class="encoder">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M3 15v2m5-7v12m5-17v22m6-18v14m5-19v24m5-15v6" stroke-width="2.6" />
+                    </svg>
+                    <b data-zh="音频编码器">Audio encoder</b
+                    ><small data-zh="17 层 + 投影">17 layers + projection</small>
+                  </div>
+                </div>
+              </div>
+              <div class="decoder">
+                <div class="decoder-title">
+                  <b>SmolRUA <span>· 2B</span></b>
+                  <div class="layer-label">
+                    <span data-zh="24 层混合解码器">24-layer hybrid decoder</span
+                    ><span class="layer-number"></span>
+                  </div>
+                </div>
+                <div class="engine-art">
+                  <svg viewBox="0 0 320 188" id="network" aria-hidden="true" stroke="none">
+                    <defs>
+                      <linearGradient id="leafGlass" x2=".25" y2="1">
+                        <stop stop-color="#d7edac" />
+                        <stop offset="1" stop-color="#77af84" />
+                      </linearGradient>
+                      <linearGradient id="citrusGlass" x2="0" y2="1">
+                        <stop stop-color="#ffcc75" />
+                        <stop offset="1" stop-color="#f47c3d" />
+                      </linearGradient>
+                      <linearGradient id="pineGlass" x2=".12" y2="1">
+                        <stop stop-color="#76bc9a" />
+                        <stop offset="1" stop-color="#1a634b" />
+                      </linearGradient>
+                      <radialGradient id="underlight">
+                        <stop stop-color="#518259" stop-opacity=".3" />
+                        <stop offset="1" stop-color="#518259" stop-opacity="0" />
+                      </radialGradient>
+                      <pattern id="cells" width="11" height="11" patternUnits="userSpaceOnUse">
+                        <path
+                          d="M0 0H11V11"
+                          fill="none"
+                          stroke="#faffd9"
+                          stroke-opacity=".53"
+                          stroke-width="1.2"
+                        />
+                      </pattern>
+                    </defs>
+                    <ellipse cx="160" cy="159" rx="158" ry="28" fill="url(#underlight)" />
+                    <g class="plates"></g>
+                  </svg>
+                </div>
+                <div class="layer-key">
+                  <span data-zh="短卷积">Short conv.</span><span data-zh="全局注意力">Full attention</span
+                  ><span data-zh="滑窗注意力">Sliding window</span>
+                </div>
+              </div>
+              <div class="prediction">
+                <div class="vl-only example">
+                  <div class="pred-title"><b data-zh="动作输出">Action</b><small>JSON</small></div>
+                  <pre id="vl-code" dir="ltr"></pre>
+                  <div class="pred-bottom">
+                    <svg class="claw" viewBox="0 0 56 52" aria-hidden="true">
+                      <path d="M24 1h8v9h-8zM12 10h32l3 9H9Z" fill="#c4e5bf" />
+                      <g class="finger-a"><path d="M11 19v17l5 5h4v-6l-3-2V19" /></g>
+                      <g class="finger-b"><path d="M45 19v17l-5 5h-4v-6l3-2V19" /></g>
+                      <rect x="22" y="26" width="12" height="20" rx="2" fill="#ff9a50" stroke="none" />
+                      <path d="M22 29h12M22 43h12" stroke="#fff5d4" />
+                    </svg>
+                    <div>
+                      <b data-zh="夹住汤罐">Grasp the soup can</b
+                      ><small data-zh="相对位移 · 厘米 / 弧度">Relative change · cm / rad</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="omni-only example">
+                  <div class="pred-title">
+                    <b data-zh="文字回复">Reply</b><small data-zh="文本">Text</small>
+                  </div>
+                  <div class="answer-body">
+                    <svg viewBox="0 0 40 36" aria-hidden="true">
+                      <path d="M5 25Q2 23 2 17V11Q2 3 11 3H29Q38 3 38 12V18Q38 26 29 26H18L8 33V26Z" />
+                      <path d="M12 15H28" stroke-dasharray="0 8" stroke-width="4" />
+                    </svg>
+                    <div class="answer-code"><code>R</code> The arm is moving.</div>
+                    <span class="translation" data-zh="机械臂正在移动。"></span>
+                  </div>
+                  <div class="pred-bottom">
+                    <img src="media/motion.webp" loading="lazy" alt="" />
+                    <div>
+                      <b data-zh="继续放碗">Resume the task</b
+                      ><small data-zh="回到动作决策">Back to action</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="transport-flow">
+              <button type="button" class="motion-control" aria-label="Pause"></button>
+              <span class="decision-label"></span>
+              <div class="timeline">
+                <div class="timeline-tracks" aria-hidden="true"></div>
+                <input type="range" min="0" max="5000" value="0" aria-label="Decision timeline" />
+              </div>
+              <button type="button" class="playback-rate">1×</button>
+            </div>
+          </div>
+          <div class="flow-note"><span></span><a href="#trace" data-zh="看完整轨迹">Follow the grasp</a></div>
+        </div>
+      </section>
+      <section id="demos" class="wrap block">
+        <div class="label">
+          <svg><use href="#flower" /></svg
+          ><span data-zh="SmolRUA-Omni · 长程操作">SmolRUA-Omni · Long-horizon manipulation</span>
+        </div>
+        <h2>
+          <span data-zh="动作流畅，">Fluid motion. </span><em data-zh="控制精准。">Precise control.</em>
+        </h2>
+        <p
+          class="lead"
+          data-zh="从靠近、抓取到提起、放稳，SmolRUA-Omni 根据实时画面微调机械臂，让动作自然衔接。"
+        >
+          A reach flows into a grasp, then a lift. As the scene changes, SmolRUA-Omni adjusts its approach all
+          the way to the final placement.
+        </p>
+        <div class="wall" id="tasks"></div>
+      </section>
+      <section id="voice" class="grove">
+        <div class="wrap block">
+          <div class="label">
+            <svg><use href="#flower" /></svg
+            ><span data-zh="SmolRUA-Omni · 语音交互">SmolRUA-Omni · Voice in action</span>
+          </div>
+          <h2><span data-zh="手上不停，">Hands busy. </span><em data-zh="有问有答。">Ears open.</em></h2>
+          <p class="lead" data-zh="操作到一半，也能随时搭话。Omni 根据当下的进展回答，再接着完成手里的任务。">
+            A question comes in mid-task. Omni answers from what’s happening right now, then picks up where it
+            left off.
+          </p>
+          <div class="wall" id="spoken"></div>
+          <p class="credit" data-zh="英文提问为原始录音，Omni 的文字回复由合成语音逐字朗读。">
+            Original English questions · Synthesized voice for Omni’s verbatim text replies
+          </p>
+        </div>
+      </section>
+      <section id="chat" class="wrap block">
+        <div class="label">
+          <svg><use href="#flower" /></svg
+          ><span data-zh="SmolRUA-Omni · 多模态交互">SmolRUA-Omni · Multimodal interaction</span>
+        </div>
+        <h2><span data-zh="看得见，听得懂，">See. Hear. </span><em data-zh="做得到。">Act.</em></h2>
+        <p
+          class="lead"
+          data-zh="Omni 把你的话、眼前的场景和机械臂的状态联系起来。无论是微调动作，还是停下等待，一句话就能改变它的下一步。"
+        >
+          Omni connects what you say with what it sees and how its arm is moving. A few words can change the
+          next move, from a subtle adjustment to a full stop.
+        </p>
+        <div class="wall" id="messages"></div>
+      </section>
+      <section id="trace" class="dark">
+        <div class="wrap block">
+          <div class="label">
+            <svg><use href="#flower" /></svg
+            ><span data-zh="SmolRUA-VL · 长程决策">SmolRUA-VL · Long-horizon control</span>
+          </div>
+          <h2><span data-zh="长程任务，">Long tasks. </span><em data-zh="完整上下文。">Full context.</em></h2>
+          <p
+            class="lead"
+            data-zh="夹爪空着，是刚要开始，还是已经放好了第一个物体？SmolRUA-VL 保留每一轮的观测与动作，知道任务走到了哪一步。"
+          >
+            An empty gripper can mean a fresh start or a job half done. SmolRUA-VL uses the full history of
+            observations and actions to decide what comes next.
+          </p>
+          <div class="tracegrid">
+            <div class="eyes">
+              <figure>
+                <img id="env" loading="lazy" src="media/agentview-0.webp" alt="Environment observation" />
+                <figcaption data-zh="环境视角">Scene</figcaption>
+              </figure>
+              <figure>
+                <img id="wrist" loading="lazy" src="media/wrist-0.webp" alt="Wrist observation" />
+                <figcaption data-zh="腕部视角">Wrist</figcaption>
+              </figure>
+            </div>
+            <div class="telemetry">
+              <div class="between">
+                <span class="counter"><span data-zh="决策轮次">Decision</span> <b id="turn">01</b> / 33</span
+                ><button id="runtrace" aria-label="Play trajectory">
+                  <svg><use href="#play" /></svg>
+                </button>
+              </div>
+              <div class="readouts">
+                <div><span data-zh="夹爪开度">Gripper width</span><b id="widthval"></b></div>
+                <div><span data-zh="机械臂高度">Arm height</span><b id="heightval"></b></div>
+              </div>
+              <div class="plot">
+                <svg
+                  viewBox="0 0 528 132"
+                  preserveAspectRatio="none"
+                  id="trajectory"
+                  aria-label="Gripper width and arm height, each scaled to its own range"
+                ></svg>
+              </div>
+              <input type="range" id="step" min="1" max="33" value="1" aria-label="Decision number" />
+              <div class="between phase"><strong id="phase"></strong><span id="ticks"></span></div>
+            </div>
+          </div>
+          <div class="footnote" data-zh="LIBERO-Long · 任务 0 · 初态 42。横轴为决策轮次，两条曲线独立缩放。">
+            LIBERO-Long · Task 0 · Initial state 42. Curves are scaled independently and aligned by decision.
+          </div>
+        </div>
+      </section>
+      <section id="training" class="wrap block">
+        <div class="label">
+          <svg><use href="#flower" /></svg
+          ><span data-zh="SmolRUA-VL · 序列长度感知 RLVR">SmolRUA-VL · Length-aware RLVR</span>
+        </div>
+        <h2><span data-zh="同样的目标，">Same goal. </span><em data-zh="更少的动作。">Fewer moves.</em></h2>
+        <div class="learning">
+          <div>
+            <p
+              data-zh="SmolRUA 先从专家示范中学习，再到仿真中练习。即使每次都成功，模型也能学会省去多余的动作。"
+            >
+              SmolRUA learns from expert demonstrations, then practices in simulation. Even when every attempt
+              succeeds, the robot can still learn which moves to skip.
+            </p>
+            <p data-zh="从同一起点出发，RLVR 会额外奖励动作轮数最少的成功轨迹。">
+              For each starting state, RLVR gives a bonus to the shortest successful action sequences.
+            </p>
+            <div class="pipeline"><b>SFT</b><span>→</span><b>RLVR</b></div>
+            <small class="release-note" data-zh="RL 权重将随正式技术报告一同发布。">
+              We’ll release the RL weights alongside the full technical report.
+            </small>
+          </div>
+          <div class="race">
+            <div class="between">
+              <b>LIBERO-Pro</b><span data-zh="同一初态 · 8 次成功">Same start · 8 successes</span>
+            </div>
+            <div id="lanes"></div>
+            <p data-zh="一组真实训练样本 · 每一格代表一轮动作">
+              One recorded training group · One block per action turn
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="results" class="wrap block">
+        <div class="label">
+          <svg><use href="#flower" /></svg><span data-zh="评测结果">Results</span>
+        </div>
+        <h2><span data-zh="小到 2B，">Just 2B. </span><em data-zh="做到 95.9%。">95.9% on LIBERO.</em></h2>
+        <div class="results">
+          <article>
+            <h3 data-zh="操作成功率">Manipulation success</h3>
+            <div class="note">SmolRUA-VL · LIBERO · SFT 45,456</div>
+            <div id="bars"></div>
+            <p
+              data-zh="SmolRUA-VL 在 2,000 次测试中成功了 1,918 次。训练数据覆盖了其中 1,987 个初态，这项成绩不能代表模型在未见初态上的表现。"
+            >
+              SmolRUA-VL completed 1,918 of 2,000 trials. Training covered 1,987 of those starting states, so
+              this result does not establish performance on unseen starts.
+            </p>
+            <a class="under" download href="media/libero-vl.csv" data-zh="下载 2,000 条评测记录 · CSV"
+              >Download 2,000 trials · CSV</a
+            >
+          </article>
+          <article>
+            <h3 data-zh="单轮动作推理延迟">Action latency</h3>
+            <div class="note" data-zh="SmolRUA-Omni · GPU · 271 轮决策">
+              SmolRUA-Omni · GPU · 271 decisions
+            </div>
+            <div id="latency">
+              <div class="between">
+                <strong>122.2 <small>ms</small></strong
+                ><span data-zh="中位数">Median</span>
+              </div>
+              <svg
+                viewBox="0 0 460 150"
+                role="img"
+                aria-label="Distribution of action latency, in milliseconds"
+              ></svg>
+              <div class="between" id="bucket"></div>
+            </div>
+            <p
+              data-zh="在 9 段长程演示中，Omni 从构建提示到返回完整动作的中位耗时为 122.2 毫秒。数据来自 GPU，不含仿真执行时间，尚未在端侧芯片上验证。"
+            >
+              Across nine long-horizon demos, the median time from prompt construction to a complete action
+              was 122.2 ms on GPU. This excludes simulator time. Edge hardware remains untested.
+            </p>
+            <a class="under" download href="media/omni-latency.csv" data-zh="下载 271 轮推理记录 · CSV"
+              >Download 271 decisions · CSV</a
+            >
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
